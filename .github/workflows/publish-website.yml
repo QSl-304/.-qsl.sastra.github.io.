@@ -7,6 +7,8 @@
 # Before publishing it runs tools/update-pi-metrics.js, which refreshes data/pi-metrics.js
 # (her papers and citations from OpenAlex) in the published copy only. Nothing is saved back
 # to the main branch, so the safety lock on main is not affected.
+# It also runs tools/build-gallery.js, so a photo uploaded into assets/images/gallery/<category>/
+# appears in "Life in the lab" without editing data/gallery.js (again in the published copy only).
 # Optional: a free OpenAlex key saved as the repository secret OPENALEX_API_KEY
 # (Settings > Secrets and variables > Actions) makes the metrics update reliable.
 # It does nothing until the guide switches the website on (Settings > Pages > Source: GitHub Actions).
@@ -66,6 +68,12 @@ jobs:
           mkdir -p ../site
           rsync -a --exclude '.git' --exclude '.github' ./ ../site/
           mv ../site ./_site
+      - name: Find the "Life in the lab" photos
+        if: steps.pages.outputs.kind == 'workflow'
+        run: |
+          node tools/build-gallery.js _site | tee gallery-report.txt || echo "::warning::Could not list the gallery photos; only the photos written in data/gallery.js are shown."
+          { echo "## Life in the lab photos"; echo; echo '```'; cat gallery-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          rm -f gallery-report.txt
       - uses: actions/configure-pages@v5
         if: steps.pages.outputs.kind == 'workflow'
       - uses: actions/upload-pages-artifact@v3
