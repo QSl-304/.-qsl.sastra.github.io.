@@ -43,6 +43,11 @@ QSL.gallery = {
   ],
 
   photos: [
-    // No photos yet. Add blocks here (see the instructions above).
-  ]
-};
+    {
+    category: "workshops",
+    file: "assets/images/gallery/workshops/Conference_01.jpg",
+    caption: "PreCID Conference in NCBS",
+    date: "October 2026",
+    alt: "Photos in front of Instem Building during the conference"
+  },
+
