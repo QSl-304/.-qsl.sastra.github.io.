@@ -560,8 +560,13 @@
   const galGrid = $('[data-gallery-grid]');
   if (galGrid && Q.gallery) {
     const cats = (Q.gallery.categories || []).filter(c => c && c.id);
-    const photos = (Q.gallery.photos || []).filter(p => p && p.file && cats.some(c => c.id === p.category));
-    const okFile = f => /^assets\/[\w\-./]+\.(jpe?g|png|webp)$/i.test(String(f || '').trim());
+    // Photos written in data/gallery.js first (with their captions), then photos simply uploaded
+    // into assets/images/gallery/<category>/ (listed by tools/build-gallery.js when publishing).
+    const same = f => { try { return decodeURIComponent(String(f || '').trim()).toLowerCase(); } catch (e) { return String(f).toLowerCase(); } };
+    const listed = (Q.gallery.photos || []).filter(p => p && p.file);
+    const extra = (Array.isArray(Q.galleryFiles) ? Q.galleryFiles : []).filter(p => p && p.file && !listed.some(l => same(l.file) === same(p.file)));
+    const photos = listed.concat(extra).filter(p => cats.some(c => c.id === p.category));
+    const okFile = f => /^assets\/[\w\-./%]+\.(jpe?g|png|webp)$/i.test(String(f || '').trim());
     const tiles = [];
     cats.forEach(c => {
       const mine = photos.filter(p => p.category === c.id && okFile(p.file));
@@ -574,7 +579,7 @@
         const alt = p.alt || p.caption || c.name;
         tiles.push(`<li data-cat="${esc(c.id)}"><button class="g-tile ${cls}" type="button" data-photo-tile data-cat-name="${esc(c.name)}" data-caption="${esc(p.caption || '')}" data-date="${esc(p.date || '')}" aria-label="${esc(c.name)}: ${esc(alt)}. Open in photo viewer">
           <img src="${esc(p.file.trim())}" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="g-ph"></span>
-          <span class="g-cap"><span data-cap>${esc(p.caption || c.name)}<small>${esc([c.name, p.date].filter(Boolean).join(' · '))}</small></span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></button></li>`);
+          <span class="g-cap"><span data-cap>${esc(p.caption || c.name)}<small>${esc((p.caption ? [c.name, p.date] : [p.date]).filter(Boolean).join(' · '))}</small></span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></button></li>`);
       });
     });
     galGrid.innerHTML = tiles.join('');
