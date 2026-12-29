@@ -46,7 +46,7 @@ QSL.config = {
      google-apps-script/inventory-search.gs (it ends in /exec).
      The same link answers both the chemical and the instrument search.
      While this is empty, the search boxes explain that the service is not yet connected. */
-  inventorySearchUrl: "",
+  inventorySearchUrl: "https://script.google.com/macros/s/AKfycbxySa0lnRicLAZSQBEntuIZUFhpqjkYEJLeS2ifsWFkjgTv2Ec2EmY5PM3DTeXB4rWNdQ/exec",
 
   /* VISITOR MAP ("Our research community across India")
      Paste the address of your Cloudflare Worker, for example
