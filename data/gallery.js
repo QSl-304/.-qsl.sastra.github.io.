@@ -44,8 +44,8 @@ QSL.gallery = {
 
   photos: [
     {
-    category: "workshops",
-    file: "assets/images/gallery/workshops/Conference_01.jpg",
+    category: "Conferences",
+    file: "assets/images/gallery/conferences/Conference_01.jpg",
     caption: "PreCID Conference in NCBS",
     date: "October 2026",
     alt: "Photos in front of Instem Building during the conference"
