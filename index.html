@@ -123,31 +123,36 @@
   <symbol id="i-mentor" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3"/><path d="M6.5 20v-2.5a5.5 5.5 0 0 1 11 0V20"/><circle cx="4.5" cy="11" r="2"/><circle cx="19.5" cy="11" r="2"/><path d="M1.5 20a3 3 0 0 1 4-2.8M22.5 20a3 3 0 0 0-4-2.8"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L14 9.2V3"/><path d="M7.4 15h9.2"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16V6"/></symbol>
+  <!-- Profile badges (white marks; the coloured tile comes from the pf-… classes in css/style.css) -->
+  <symbol id="pf-g-in" viewBox="0 0 24 24"><g fill="#fff"><rect x="4.2" y="9.3" width="3.5" height="10.5" rx=".5"/><circle cx="5.95" cy="5.7" r="2.05"/><path d="M10.2 9.3h3.3v1.5c.6-1 1.9-1.8 3.6-1.8 3 0 3.8 2 3.8 4.6v6.2h-3.5v-5.6c0-1.3-.3-2.4-1.8-2.4-1.6 0-2 1.1-2 2.4v5.6h-3.4z"/></g></symbol>
+  <symbol id="pf-g-rg" viewBox="0 0 24 24"><text x="3.4" y="18" font-size="14.5" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#fff">R</text><text x="13.1" y="11.6" font-size="9.5" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#fff">G</text></symbol>
+  <symbol id="pf-g-orcid" viewBox="0 0 24 24"><g fill="#fff"><rect x="5.4" y="9.6" width="2.2" height="8.6" rx=".3"/><circle cx="6.5" cy="6.6" r="1.4"/><path d="M10.2 9.6h3.6c3.3 0 5 2 5 4.3s-1.7 4.3-5 4.3h-3.6zm2.2 1.9v4.8h1.3c1.9 0 2.9-1 2.9-2.4s-1-2.4-2.9-2.4z"/></g></symbol>
+  <symbol id="pf-g-scholar" viewBox="0 0 24 24"><g fill="#fff"><path d="M12 3.2 1.8 10.1H4.4v1.3L12 16.2l7.6-4.8v-1.3h2.6z"/><circle cx="12" cy="16.4" r="4.3"/></g></symbol>
+  <symbol id="pf-g-scopus" viewBox="0 0 24 24"><text x="12" y="16.9" text-anchor="middle" font-size="12.5" letter-spacing="-.3" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#fff">Sc</text></symbol>
+  <symbol id="pf-g-loop" viewBox="0 0 24 24"><path d="M12 12c-2.1-2.7-3.6-4-5.4-4a4 4 0 0 0 0 8c1.8 0 3.3-1.3 5.4-4 2.1 2.7 3.6 4 5.4 4a4 4 0 0 0 0-8c-1.8 0-3.3 1.3-5.4 4z" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></symbol>
+  <symbol id="pf-g-mail" viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 7 8.2 6.2L20.2 7"/></g></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
 </svg>
 
 <noscript><p style="padding:12px 16px;background:#FBF4DE;font-size:15px">Some sections (research areas, people and publications) need JavaScript turned on to display.</p></noscript>
 
 <!-- ============================== MASTHEAD ==============================
-     Top of the page: the QSL logo in the centre with the lab's name below it,
-     and the SASTRA logo in the top-right corner. Logo files:
+     Top of the page, in one row: the QSL logo on the left, the lab's name in
+     the centre and the SASTRA logo on the right. (On a phone the two logos sit
+     side by side and the name goes below them.) Logo files:
      assets/images/logo/qsl-logo-360.jpg and assets/images/logo/sastra-logo.png -->
 <div class="masthead" id="top" tabindex="-1">
   <div class="wrap mast-row">
+    <img class="mast-logo" src="assets/images/logo/qsl-logo-360.jpg" alt="Quorum Sensing Lab logo" width="360" height="352" decoding="async" onerror="this.remove();">
+    <div class="mast-centre">
+      <p class="mast-name">Quorum Sensing Laboratory</p>
+      <p class="mast-sub"><span class="nowrap">SASTRA –</span> <span class="nowrap">Centre for Research in</span> <span class="nowrap">Infectious Diseases</span></p>
+      <p class="mast-lines"><span class="nowrap">Princy Lab <span class="at">@</span> SASTRA</span> <span class="mast-dot" aria-hidden="true">·</span> <span class="nowrap">Thanjavur, Tamil Nadu, India</span></p>
+    </div>
     <a class="mast-sastra" href="https://www.sastra.edu/" target="_blank" rel="noopener noreferrer">
       <img src="assets/images/logo/sastra-logo.png" alt="SASTRA Deemed University" width="600" height="182" decoding="async" onerror="this.parentNode.hidden = true;">
       <span class="sr-only"> (opens the university website in a new tab)</span>
     </a>
-    <div class="mast-centre">
-      <img class="mast-logo" src="assets/images/logo/qsl-logo-360.jpg" alt="Quorum Sensing Lab logo" width="360" height="352" decoding="async" onerror="this.remove();">
-      <p class="mast-name">Quorum Sensing Laboratory <span>(Princy Lab <span class="at">@</span> SASTRA)</span></p>
-      <p class="mast-lines">
-        <span>Centre for Research in Infectious Diseases (CRID)</span>
-        <span>SASTRA Deemed University</span>
-        <span>Thanjavur</span>
-        <span>Tamil Nadu, India</span>
-      </p>
-    </div>
   </div>
 </div>
 
@@ -162,11 +167,12 @@
       </span>
       <span class="brand-text"><strong>Quorum Sensing Laboratory</strong><span>Princy Lab <span class="at">@</span> SASTRA</span></span>
     </a>
+    <!-- Each menu item has its own soft colour (tone-… classes, css/style.css section 8) -->
     <nav class="main-nav" aria-label="Main">
-      <a href="#about" data-sections="about why">About</a>
-      <a href="#research" data-sections="research pathway">Research</a>
-      <a href="#pi" data-sections="pi members">People</a>
-      <div class="nav-drop" data-nav-drop>
+      <a class="tone-teal" href="#about" data-sections="about why">About</a>
+      <a class="tone-blue" href="#research" data-sections="research pathway">Research</a>
+      <a class="tone-purple" href="#pi" data-sections="pi members">People</a>
+      <div class="nav-drop tone-gold" data-nav-drop>
         <a href="#publications" data-sections="publications books">Publications</a>
         <button class="nav-caret" type="button" aria-expanded="false" aria-controls="nav-pubs" aria-label="Show the parts of Publications"><svg class="icon" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
         <div class="nav-menu" id="nav-pubs">
@@ -175,10 +181,10 @@
           <a href="#patents"><svg class="icon" aria-hidden="true"><use href="#i-seal"/></svg>Patents</a>
         </div>
       </div>
-      <a href="#innovation" data-sections="innovation">Innovation</a>
-      <a href="#lab" data-sections="lab">Lab</a>
-      <a href="#gallery" data-sections="gallery">Gallery</a>
-      <a href="#contact" data-sections="contact">Contact</a>
+      <a class="tone-emerald" href="#innovation" data-sections="innovation">Innovation</a>
+      <a class="tone-sea" href="#lab" data-sections="lab">Lab</a>
+      <a class="tone-rose" href="#gallery" data-sections="gallery">Gallery</a>
+      <a class="tone-slate" href="#contact" data-sections="contact">Contact</a>
     </nav>
     <div class="header-actions">
       <a class="btn btn-primary btn-sm roll header-join" href="#opportunities"><span class="roll-text">Join QSL</span></a>
@@ -295,7 +301,12 @@
       <div><dt>Funded projects</dt><dd>5+</dd></div>
       <div><dt>Collaborations</dt><dd>10+</dd></div>
       <div><dt>Students trained</dt><dd>30+</dd></div>
+      <!-- H-index and Total Impact Factor come from researchMetrics in data/site-config.js.
+           Each box stays hidden until its figure is filled in there. -->
+      <div class="glance-metric" data-metric="hIndex" data-todo="Filled in automatically from data/pi-metrics.js (OpenAlex)" hidden><dt>H-index</dt><dd>–</dd></div>
+      <div class="glance-metric" data-metric="totalImpactFactor" data-todo="Add the Impact Factor of each journal in data/journal-metrics.js" hidden><dt>Total Impact Factor</dt><dd>–</dd></div>
     </dl>
+    <p class="glance-src" data-metric-source hidden></p>
   </div>
 </section>
 
@@ -464,11 +475,11 @@
         <p class="lbl">Leads the Quorum Sensing Laboratory</p>
         <h3 class="pi-name"><span>Prof. Adline</span> <span>Princy Solomon</span></h3>
         <dl class="pi-dl">
-          <div><dt><span class="dt-ico" aria-hidden="true"><svg class="icon"><use href="#i-brief"/></svg></span>Designation</dt><dd><span class="pi-desig">Professor &amp; Dean – Internal Research and Innovations</span><span class="pi-org">SASTRA Deemed University</span></dd></div>
+          <div><dt><span class="dt-ico" aria-hidden="true"><svg class="icon"><use href="#i-brief"/></svg></span>Designation</dt><dd><div class="pi-title"><span class="pi-desig"><span class="pi-rank">Professor</span><span class="pi-amp" aria-hidden="true">&amp;</span><span class="sr-only"> and </span><span class="pi-dean"><span class="pi-dean-k">Dean</span><span class="pi-dean-v"><span class="sr-only"> – </span>Internal Research and Innovations</span></span></span><span class="pi-org"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>SASTRA Deemed University, Thanjavur</span></div></dd></div>
           <div><dt><span class="dt-ico" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>Other roles</dt><dd>
             <ul class="pi-roles">
-              <li><b>Secretary</b><span>India Biofilm Society</span></li>
-              <li><b>Member Secretary</b><span>Institutional Biosafety Committee (IBSC)</span></li>
+              <li><b>Secretary</b><a href="https://sas.sastra.edu/ibs/" target="_blank" rel="noopener noreferrer">India Biofilm <span class="nowrap">Society<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><b>Member Secretary</b><a href="https://sas.sastra.edu/ibsc/" target="_blank" rel="noopener noreferrer">Institutional Biosafety Committee <span class="nowrap">(IBSC)<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
           </dd></div>
           <div><dt><span class="dt-ico" aria-hidden="true"><svg class="icon"><use href="#i-cap"/></svg></span>Academic qualifications</dt><dd>
@@ -497,15 +508,20 @@
           </dd></div>
           <div><dt><span class="dt-ico" aria-hidden="true"><svg class="icon"><use href="#i-link"/></svg></span>Profiles</dt><dd>
             <!-- Links come from piProfiles in data/site-config.js (empty ones are hidden) -->
-            <ul class="links">
-              <li><a href="#" data-link="piProfiles.googleScholar" data-todo="Add the PI's Google Scholar link in data/site-config.js">Google Scholar<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
-              <li><a href="#" data-link="piProfiles.orcid" data-todo="Add the PI's ORCID link in data/site-config.js">ORCID<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
-              <li><a href="#" data-link="piProfiles.researchGate" data-todo="Add the PI's ResearchGate link in data/site-config.js">ResearchGate<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
-              <li><a href="#" data-link="piProfiles.linkedIn" data-todo="Add the PI's LinkedIn link in data/site-config.js">LinkedIn<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
-              <li><a href="#" data-link="piProfiles.scopus" data-todo="Add the PI's Scopus link in data/site-config.js">Scopus<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
-              <li><a href="#" data-link="piProfiles.labWebsite" data-todo="Add the Princy Lab website link in data/site-config.js">Princy Lab website<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
-              <li><a href="#" data-link="piProfiles.email" data-todo="Add the PI's email in data/site-config.js"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a></li>
+            <ul class="links pf-links">
+              <li><a href="#" data-link="piProfiles.googleScholar" data-todo="Add the PI's Google Scholar link in data/site-config.js"><span class="pf-ic pf-scholar" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pf-g-scholar"/></svg></span>Google Scholar</a></li>
+              <li><a href="#" data-link="piProfiles.researchGate" data-todo="Add the PI's ResearchGate link in data/site-config.js"><span class="pf-ic pf-rg" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pf-g-rg"/></svg></span>ResearchGate</a></li>
+              <li><a href="#" data-link="piProfiles.orcid" data-todo="Add the PI's ORCID link in data/site-config.js"><span class="pf-ic pf-orcid" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pf-g-orcid"/></svg></span>ORCID</a></li>
+              <li><a href="#" data-link="piProfiles.email" data-todo="Add the PI's official email in data/site-config.js"><span class="pf-ic pf-mail" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pf-g-mail"/></svg></span>Email</a></li>
+              <li><a href="#" data-link="piProfiles.linkedIn" data-todo="Add the PI's LinkedIn link in data/site-config.js"><span class="pf-ic pf-in" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pf-g-in"/></svg></span>LinkedIn</a></li>
+              <li><a href="#" data-link="piProfiles.scopus" data-todo="Add the PI's Scopus link in data/site-config.js"><span class="pf-ic pf-scopus" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pf-g-scopus"/></svg></span>Scopus</a></li>
             </ul>
+          </dd></div>
+          <div data-pim-row hidden><dt><span class="dt-ico" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></span>Research metrics</dt><dd>
+            <!-- Worked out automatically by js/pi-metrics.js: citation figures from data/pi-metrics.js (OpenAlex, refreshed weekly),
+                 journal totals from data/journal-metrics.js. See data/site-config.js (researchMetrics). -->
+            <ul class="pim" data-pim aria-live="polite"></ul>
+            <p class="pim-note" data-pim-note></p>
           </dd></div>
         </dl>
       </div>
@@ -602,7 +618,7 @@
     <div class="chap-head">
       <h2 class="chap-no" id="books-h"><b>08</b>Books and patents</h2>
       <p class="display">Books and patents.<span class="q">Our work beyond journal papers.</span></p>
-      <p class="chap-intro">Books edited by Prof. Solomon, chapters written with lab members, and the lab's published and granted patents. Select a book on the shelf to read its details.</p>
+      <p class="chap-intro">A book written by Prof. Solomon, books she edited, chapters written with lab members, and the lab's published and granted patents. Select a book on the shelf to read its details.</p>
     </div>
     <dl class="bp-stats" data-bp-stats></dl>
 
@@ -962,7 +978,10 @@
 <script src="data/pi-record.js"></script>
 <script src="data/projects.js"></script>
 <script src="data/gallery.js"></script>
+<script src="data/journal-metrics.js"></script>
+<script src="data/pi-metrics.js"></script>
 <script src="js/content.js"></script>
+<script src="js/pi-metrics.js"></script>
 <script src="js/applications.js"></script>
 <script src="js/inventory.js"></script>
 <script src="js/india-map-shapes.js"></script>
