@@ -1,0 +1,58 @@
+# Update publications
+# -------------------
+# Runs tools/update-publications.js:
+#   - when data/publications.js is changed (fills in DOI-only entries from Crossref, marked status "auto")
+#   - every Monday (also lists possible new papers in tools/publication-candidates.md; nothing is added
+#     to the website without the lab's review)
+#   - or by hand: GitHub > Actions > Update publications > Run workflow
+# If anything changed, it commits the result back to the repository.
+name: Update publications
+
+on:
+  push:
+    paths:
+      - 'data/publications.js'
+  schedule:
+    - cron: '30 3 * * 1'   # Mondays 03:30 UTC (09:00 India time)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-publications
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Fill in DOI details (and list candidates on the weekly run)
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            node tools/update-publications.js
+          else
+            node tools/update-publications.js --discover
+          fi
+      - name: Commit changes, if any
+        run: |
+          if [ -z "$(git status --porcelain -- data/publications.js tools/)" ]; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898279+github-actions[bot]@users.noreply.github.com"
+          git add -- data/publications.js tools/
+          git commit -m "Update publication details from Crossref / OpenAlex"
+          # If the branch is locked (the "main" safety lock in QSL-Website-Handbook.md),
+          # the push is refused: that is expected, and the list is on the run's Summary page.
+          git push || echo "::warning::Could not save to this branch (it is probably locked). See the candidate list on this run's Summary page."
+      - name: Show the candidate list on this run's Summary page
+        if: github.event_name != 'push'
+        run: |
+          if [ -f tools/publication-candidates.md ]; then cat tools/publication-candidates.md >> "$GITHUB_STEP_SUMMARY"; fi
