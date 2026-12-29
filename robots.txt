@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qsl-sastra.github.io/qsl-website/sitemap.xml
+Sitemap: https://qsl-304.github.io./sitemap.xml
