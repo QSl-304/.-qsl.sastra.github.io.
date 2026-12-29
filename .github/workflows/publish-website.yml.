@@ -1,0 +1,77 @@
+# Publish website
+# ---------------
+# Puts the website online (GitHub Pages) from the "main" branch:
+#   - every time a change is merged into main (approved by the guide, see QSL-Website-Handbook.md Part D)
+#   - every Monday, so Prof. Solomon's research metrics stay up to date
+#   - or by hand: GitHub > Actions > Publish website > Run workflow
+# Before publishing it runs tools/update-pi-metrics.js, which refreshes data/pi-metrics.js
+# (her papers and citations from OpenAlex) in the published copy only. Nothing is saved back
+# to the main branch, so the safety lock on main is not affected.
+# Optional: a free OpenAlex key saved as the repository secret OPENALEX_API_KEY
+# (Settings > Secrets and variables > Actions) makes the metrics update reliable.
+# It does nothing until the guide switches the website on (Settings > Pages > Source: GitHub Actions).
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 4 * * 1'   # Mondays 04:00 UTC (09:30 India time)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish-website
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Is the website switched on?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kind=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo none)
+          echo "kind=$kind" >> "$GITHUB_OUTPUT"
+          if [ "$kind" != "workflow" ]; then
+            echo "::notice::The website is not switched on yet (Settings > Pages > Source: GitHub Actions). Nothing was published."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.pages.outputs.kind == 'workflow'
+      - uses: actions/setup-node@v4
+        if: steps.pages.outputs.kind == 'workflow'
+        with:
+          node-version: '20'
+      - name: Refresh Prof. Solomon's research metrics (OpenAlex)
+        if: steps.pages.outputs.kind == 'workflow'
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          node tools/update-pi-metrics.js | tee metrics-report.txt || echo "::warning::Could not refresh the research metrics; the saved list in data/pi-metrics.js is published unchanged."
+          { echo "## Research metrics"; echo; echo '```'; cat metrics-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          rm -f metrics-report.txt
+      - name: Prepare the files to publish
+        if: steps.pages.outputs.kind == 'workflow'
+        run: |
+          mkdir -p ../site
+          rsync -a --exclude '.git' --exclude '.github' ./ ../site/
+          mv ../site ./_site
+      - uses: actions/configure-pages@v5
+        if: steps.pages.outputs.kind == 'workflow'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.kind == 'workflow'
+        with:
+          path: _site
+      - id: deploy
+        if: steps.pages.outputs.kind == 'workflow'
+        uses: actions/deploy-pages@v4
