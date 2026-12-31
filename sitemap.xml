@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- List of pages for search engines. The site is a single page.
-     Before going live, replace qsl-sastra.github.io/qsl-website with the site address,
-     and update <lastmod> (year-month-day) whenever you make a major update. -->
+     The site address is https://qsl-304.github.io/ . Update <lastmod> (year-month-day) whenever you make a major update. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://qsl-304.github.io. /</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://qsl-304.github.io/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>

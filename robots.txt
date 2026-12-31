@@ -1,6 +1,6 @@
 # Allow all search engines to read the whole site.
-# Before going live, replace qsl-sastra.github.io/qsl-website with the site address.
+# The site address is https://qsl-304.github.io/ (the Sitemap line below must use it).
 User-agent: *
 Allow: /
 
-Sitemap: https://qsl-304.github.io./sitemap.xml
+Sitemap: https://qsl-304.github.io/sitemap.xml

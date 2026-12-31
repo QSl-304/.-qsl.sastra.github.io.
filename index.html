@@ -6,14 +6,12 @@
 
 <!-- =====================================================================
      SEARCH ENGINE AND SHARING INFORMATION
-     Before going live: in VS Code press Ctrl+Shift+H, search for
-     qsl-304.github.io.  and replace it with the site address,
-     e.g. qsl-304.github.io.   (no https://, no final slash).
-     Do the same in robots.txt and sitemap.xml.
+     The site address is https://qsl-304.github.io/ . If it ever changes (for example to a
+     SASTRA address), replace qsl-304.github.io everywhere in this file, robots.txt and sitemap.xml.
      ===================================================================== -->
 <title>Quorum Sensing Laboratory (Princy Lab @ SASTRA) | Prof. Adline Princy Solomon | SASTRA Deemed University</title>
 <meta name="description" content="The Quorum Sensing Laboratory (Princy Lab @ SASTRA), led by Prof. Adline Princy Solomon at the Centre for Research in Infectious Diseases (CRID), SASTRA Deemed University, Thanjavur, India, researches quorum sensing, biofilms, Candida pathogenesis, antimicrobial resistance and computational drug discovery.">
-<link rel="canonical" href="https://qsl-304.github.io. /">
+<link rel="canonical" href="https://qsl-304.github.io/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#ffffff">
 
@@ -22,15 +20,15 @@
 <meta property="og:site_name" content="Quorum Sensing Laboratory (Princy Lab @ SASTRA)">
 <meta property="og:title" content="Quorum Sensing Laboratory (Princy Lab @ SASTRA) | SASTRA Deemed University">
 <meta property="og:description" content="Where microbial communication meets scientific discovery: quorum sensing, biofilms, Candida, antimicrobial resistance and computational biology.">
-<meta property="og:url" content="https://qsl-304.github.io. /">
-<meta property="og:image" content="https://qsl-304.github.io. /assets/images/og-image.jpg">
+<meta property="og:url" content="https://qsl-304.github.io/">
+<meta property="og:image" content="https://qsl-304.github.io/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Quorum Sensing Laboratory (Princy Lab @ SASTRA), Centre for Research in Infectious Diseases (CRID), SASTRA Deemed University, Thanjavur">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Google Search Console: if you verify with the "HTML tag" method, paste the tag Google gives you on the next line, then remove the comment marks. -->
-<meta name=<meta name="google-site-verification" content="QepJuU6ZjyXs_RZxOe89i2VY91mfvC7Kb4xukVqs9AY" />
+<!-- Google Search Console ownership check ("HTML tag" method). Keep this line exactly as it is. -->
+<meta name="google-site-verification" content="QepJuU6ZjyXs_RZxOe89i2VY91mfvC7Kb4xukVqs9AY">
 
 <!-- Icons -->
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -44,9 +42,9 @@
   "@type": "ResearchOrganization",
   "name": "Quorum Sensing Laboratory (Princy Lab @ SASTRA)",
   "alternateName": ["QSL", "Quorum Sensing Lab", "Princy Lab @ SASTRA"],
-  "url": "https://qsl-304.github.io. /",
-  "logo": "https://qsl-304.github.io. /assets/images/logo/qsl-logo.png",
-  "image": "https://qsl-304.github.io. /assets/images/og-image.jpg",
+  "url": "https://qsl-304.github.io/",
+  "logo": "https://qsl-304.github.io/assets/images/logo/qsl-logo.png",
+  "image": "https://qsl-304.github.io/assets/images/og-image.jpg",
   "description": "Research laboratory at the Centre for Research in Infectious Diseases (CRID), SASTRA Deemed University, studying quorum sensing, biofilms, Candida pathogenesis, antimicrobial resistance and computational drug discovery.",
   "email": "quorumsensing@sastra.ac.in",
   "address": {
@@ -698,7 +696,7 @@
          and google-apps-script/inventory-search.gs. -->
     <div class="dir-block" id="chemicals">
       <div class="subhead">
-        <div><h3>Chemical inventory</h3><p>Type part of a chemical's name to check whether the lab has it in stock.</p></div>
+        <div><h3>Chemical inventory</h3><p>Start typing a chemical's name to check whether the lab has it in stock.</p></div>
       </div>
       <div class="inv" data-inventory="chemicals">
         <form class="inv-form" role="search" aria-label="Chemical inventory search">
@@ -712,15 +710,15 @@
     </div>
 
     <!-- Instrument inventory: the list itself stays in the lab's private Google Sheet. Visitors only see the
-         result of their own search (name and availability). Set-up: DEPLOYMENT-GUIDE.md section 6
-         and google-apps-script/inventory-search.gs. -->
+         result of their own search (name, make, model number and current status). Set-up: DEPLOYMENT-GUIDE.md
+         section 6 and google-apps-script/inventory-search.gs. -->
     <div class="dir-block" id="instruments">
       <div class="subhead">
-        <div><h3>Instrument inventory</h3><p>Type part of an instrument's name to check whether it is available in the lab.</p></div>
+        <div><h3>Instrument inventory</h3><p>Start typing an instrument's name, make or model number: the make, model and whether it is working appear as you type.</p></div>
       </div>
       <div class="inv" data-inventory="instruments">
         <form class="inv-form" role="search" aria-label="Instrument inventory search">
-          <label class="search inv-search"><span class="sr-only">Instrument name</span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" name="q" placeholder="e.g. centrifuge, PCR, microscope" autocomplete="off" spellcheck="false" maxlength="80"></label>
+          <label class="search inv-search"><span class="sr-only">Instrument name, make or model number</span><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" name="q" placeholder="e.g. centrifuge, PCR, microscope" autocomplete="off" spellcheck="false" maxlength="80"></label>
           <button class="btn btn-primary" type="submit">Search</button>
         </form>
         <p class="inv-note" data-inv-note hidden></p>
@@ -734,18 +732,30 @@
 </section>
 
 <!-- ============================== 11 LIFE IN THE LAB ============================== -->
-<!-- Photos and categories are listed in data/gallery.js; the photo files go in
-     assets/images/gallery/<category>/ . Edit those, not this section. -->
+<!-- Slideshow. The photo files go in assets/images/gallery/lab/ (they are found when the site is
+     published, see tools/build-gallery.js); optional captions and the timing are in data/gallery.js.
+     Edit those, not this section. -->
 <section class="chap" id="gallery" data-chap="11" aria-labelledby="gal-h" style="--accent: var(--teal)" data-gallery>
   <div class="wrap">
     <div class="chap-head">
       <h2 class="chap-no" id="gal-h"><b>11</b>Life in the lab</h2>
       <p class="display">Life in the lab.</p>
-      <p class="chap-intro">Laboratory images, workshops, conferences and achievements. Choose a category, then select a photo to enlarge it.</p>
+      <p class="chap-intro">Moments from the laboratory: our team at work, workshops, conferences and achievements. The photos move on every few seconds; select a photo to enlarge it.</p>
     </div>
-    <div class="chips gal-chips" role="group" aria-label="Show photos from" data-gal-chips hidden></div>
-    <!-- Filled from data/gallery.js by js/content.js -->
-    <ul class="gallery" data-gallery-grid></ul>
+    <!-- Filled by js/content.js; moved on by js/main.js -->
+    <div class="slideshow" data-slideshow role="region" aria-roledescription="slideshow" aria-label="Life in the lab photos">
+      <div class="ss-frame" data-ss-frame></div>
+      <div class="ss-bar">
+        <p class="ss-cap" data-ss-cap aria-live="polite"></p>
+        <div class="ss-btns" data-ss-controls hidden>
+          <span class="deck-count" data-ss-count></span>
+          <button class="deck-btn" type="button" data-ss-prev aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+          <button class="deck-btn" type="button" data-ss-play aria-label="Pause the slideshow"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <button class="deck-btn" type="button" data-ss-next aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </div>
+      <div class="ss-dots" data-ss-dots hidden></div>
+    </div>
   </div>
   <dialog class="lightbox" aria-labelledby="lb-title">
     <figure class="lb-fig">
