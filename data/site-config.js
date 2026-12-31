@@ -52,7 +52,7 @@ QSL.config = {
      Paste the address of your Cloudflare Worker, for example
      "https://qsl-visitor-counter.your-name.workers.dev" (see cloudflare-worker/visitor-counter.js).
      While this is empty, the map is shown without numbers and says counting is not connected yet. */
-  visitorCounterUrl: "https://qsl-visitor-counter.quorumsensing.workers.dev/",
+  visitorCounterUrl: "qsl-visitor-counter.quorumsensing.workers.dev",
 
   /* LAB CONTACT DETAILS (Contact chapter). Leave phone "" to hide it. */
   contact: {
