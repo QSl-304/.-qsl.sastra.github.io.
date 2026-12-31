@@ -840,6 +840,8 @@ a.sp-title:hover { text-decoration: underline; text-decoration-thickness: 1px; t
 .inv-extra { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 14.5px; }
 .inv-extra dt { font-family: var(--label); font-size: 13px; color: var(--ink-3); }
 .inv-none { font-size: 15px; color: var(--ink-3); }
+.inv-dash { color: var(--ink-3); font-style: italic; }
+.inv-instr .inv-extra > div { min-width: 140px; }
 @media (min-width: 640px) { .inv-item { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } .inv-extra { grid-column: 1 / -1; } }
 
 /* ---------- 10 Applications ---------- */
@@ -972,24 +974,42 @@ a.sp-title:hover { text-decoration: underline; text-decoration-thickness: 1px; t
 .auto-tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; border: 1px dashed var(--blue); color: var(--blue); font-family: var(--label); font-size: 12px; font-weight: 600; font-style: normal; vertical-align: 2px; white-space: nowrap; }
 .sp-journal { font-style: italic; }
 
-/* ---------- 09 Life in the lab: category gallery ---------- */
-.gal-chips { margin-bottom: 18px; }
-.gallery { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.gallery > li { aspect-ratio: 4 / 3; min-width: 0; }
-.gallery > li[hidden] { display: none; }
-.g-tile { cursor: pointer; }
-div.g-tile.is-empty { cursor: default; border: 1.5px dashed var(--rule-2); }
-.g-tile.is-empty { cursor: default; }
-.g-tile.is-empty .g-cap .icon { display: none; }
-.g-tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-@media (max-width: 759px) {
-  .gallery .g-cap { padding: 18px 10px 8px; font-size: 13.5px; background: linear-gradient(transparent, rgba(255,255,255,.95) 40%); }
-  .gallery .g-cap [data-cap] { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .gallery .g-cap small { font-size: 12px; }
-  .gallery .g-cap .icon { font-size: 15px; }
+/* ---------- 11 Life in the lab: slideshow ---------- */
+.slideshow { --ss-t: 5s; max-width: 1100px; margin-inline: auto; }
+.ss-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: var(--mist); touch-action: pan-y; }
+.ss-frame.is-empty { aspect-ratio: 16 / 5; }
+.ss-slide { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; overflow: hidden; background: var(--mist); cursor: zoom-in;
+  visibility: hidden; transform: translateX(100%); transition: transform .8s var(--ease), visibility 0s linear .8s; }
+.ss-slide.is-left { transform: translateX(-100%); }
+.ss-slide.is-on { z-index: 1; visibility: visible; transform: none; transition: transform .8s var(--ease), visibility 0s; }
+.ss-slide.ss-notrans { transition: none; }
+.ss-slide:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+.ss-slide .g-ph { display: block; }
+.ss-slide.is-ready .g-ph { display: none; }
+.ss-bg { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); max-width: none; object-fit: cover; filter: blur(26px) saturate(1.1); opacity: .45; }
+.ss-img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+.ss-prog { position: absolute; left: 0; bottom: 0; z-index: 2; width: 100%; height: 3px; background: var(--teal); opacity: .8; transform: scaleX(0); transform-origin: left; }
+.ss-prog.run { animation: ss-prog var(--ss-t) linear forwards; }
+.slideshow.is-paused .ss-prog { animation: none; transform: scaleX(0); }
+@keyframes ss-prog { to { transform: scaleX(1); } }
+.ss-empty { position: absolute; inset: 0; display: grid; place-items: center; background: var(--teal-50); border: 1.5px dashed var(--rule-2); border-radius: 4px; }
+.ss-empty .g-ph { display: block; }
+.ss-empty p { position: relative; font-family: var(--label); font-size: 15px; color: var(--ink-3); }
+.ss-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding-top: 14px; }
+.ss-cap { flex: 1 1 240px; min-height: 1.5em; font-weight: 600; font-size: 16px; color: var(--ink); }
+.ss-cap span { margin-left: 10px; font-family: var(--label); font-weight: 500; font-size: 14px; color: var(--ink-3); }
+.ss-btns { display: flex; align-items: center; gap: 8px; }
+.ss-btns[hidden], .ss-dots[hidden] { display: none; }
+.ss-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding-top: 10px; }
+.ss-dots button { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; }
+.ss-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rule-2); transition: background .2s, transform .2s; }
+.ss-dots button[aria-current="true"]::before { background: var(--teal); transform: scale(1.3); }
+.ss-dots button:hover::before { background: var(--ink-3); }
+@media (max-width: 700px) { .ss-frame { aspect-ratio: 4 / 3; } .ss-frame.is-empty { aspect-ratio: 16 / 7; } }
+@media (prefers-reduced-motion: reduce) {
+  .ss-slide, .ss-slide.is-left { transform: none; opacity: 0; transition: opacity .5s, visibility 0s linear .5s; }
+  .ss-slide.is-on { opacity: 1; transition: opacity .5s, visibility 0s; }
 }
-@media (min-width: 760px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
-@media (min-width: 1100px) { .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* =====================================================================
    6. PATCH V.1 ADDITIONS
