@@ -554,43 +554,27 @@
   }
 
   /* =================================================================
-     LIFE IN THE LAB: category buttons and photo tiles from data/gallery.js
-     (js/main.js adds the filter and the photo viewer)
+     LIFE IN THE LAB: one slide per photo (js/main.js moves them on every
+     few seconds, loads each photo when it is about to be shown, and opens
+     the photo viewer). Photos written in data/gallery.js come first (with
+     their captions), then the photos simply uploaded into
+     assets/images/gallery/ (listed by tools/build-gallery.js when publishing).
      ================================================================= */
-  const galGrid = $('[data-gallery-grid]');
-  if (galGrid && Q.gallery) {
-    const cats = (Q.gallery.categories || []).filter(c => c && c.id);
-    // Photos written in data/gallery.js first (with their captions), then photos simply uploaded
-    // into assets/images/gallery/<category>/ (listed by tools/build-gallery.js when publishing).
+  const ssFrame = $('[data-ss-frame]');
+  if (ssFrame && Q.gallery) {
     const same = f => { try { return decodeURIComponent(String(f || '').trim()).toLowerCase(); } catch (e) { return String(f).toLowerCase(); } };
-    const listed = (Q.gallery.photos || []).filter(p => p && p.file);
-    const extra = (Array.isArray(Q.galleryFiles) ? Q.galleryFiles : []).filter(p => p && p.file && !listed.some(l => same(l.file) === same(p.file)));
-    const photos = listed.concat(extra).filter(p => cats.some(c => c.id === p.category));
     const okFile = f => /^assets\/[\w\-./%]+\.(jpe?g|png|webp)$/i.test(String(f || '').trim());
-    const tiles = [];
-    cats.forEach(c => {
-      const mine = photos.filter(p => p.category === c.id && okFile(p.file));
-      const cls = `gc-${esc(c.colour || 'teal')}`;
-      if (!mine.length) {
-        tiles.push(`<li data-cat="${esc(c.id)}"><div class="g-tile ${cls} is-empty"><span class="g-ph"></span><span class="g-cap"><span data-cap>${esc(c.name)}<small>Photos will be added soon</small></span></span></div></li>`);
-        return;
-      }
-      mine.forEach(p => {
-        const alt = p.alt || p.caption || c.name;
-        tiles.push(`<li data-cat="${esc(c.id)}"><button class="g-tile ${cls}" type="button" data-photo-tile data-cat-name="${esc(c.name)}" data-caption="${esc(p.caption || '')}" data-date="${esc(p.date || '')}" aria-label="${esc(c.name)}: ${esc(alt)}. Open in photo viewer">
-          <img src="${esc(p.file.trim())}" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="g-ph"></span>
-          <span class="g-cap"><span data-cap>${esc(p.caption || c.name)}<small>${esc((p.caption ? [c.name, p.date] : [p.date]).filter(Boolean).join(' · '))}</small></span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></button></li>`);
-      });
-    });
-    galGrid.innerHTML = tiles.join('');
-    // a photo that fails to load becomes a placeholder tile
-    $$('img', galGrid).forEach(img => img.addEventListener('error', () => { const b = img.closest('.g-tile'); b.classList.add('is-empty'); b.removeAttribute('data-photo-tile'); img.remove(); }));
-    const chipsBox = $('[data-gal-chips]');
-    if (chipsBox) {
-      const n = id => photos.filter(p => id === 'all' || p.category === id).length;
-      chipsBox.innerHTML = [{ id: 'all', name: 'All' }].concat(cats).map((c, i) =>
-        `<button class="chip" type="button" data-gal-filter="${esc(c.id)}" aria-pressed="${i === 0}">${esc(c.name)} <span class="c">${n(c.id)}</span></button>`).join('');
-      chipsBox.hidden = false;
+    const listed = (Q.gallery.photos || []).filter(p => p && okFile(p.file));
+    const extra = (Array.isArray(Q.galleryFiles) ? Q.galleryFiles : []).filter(p => p && okFile(p.file) && !listed.some(l => same(l.file) === same(p.file)));
+    const photos = listed.concat(extra);
+    if (!photos.length) {
+      ssFrame.classList.add('is-empty');
+      ssFrame.innerHTML = '<div class="ss-empty"><span class="g-ph"></span><p>Photos will be added soon</p></div>';
+    } else {
+      ssFrame.innerHTML = photos.map((p, i) => {
+        const alt = p.alt || p.caption || `Life in the lab, photo ${i + 1}`;
+        return `<button class="ss-slide${i ? '' : ' is-on'}" type="button" data-ss-slide data-src="${esc(p.file.trim())}" data-alt="${esc(alt)}" data-caption="${esc(p.caption || '')}" data-date="${esc(p.date || '')}" aria-label="Photo ${i + 1} of ${photos.length}: ${esc(alt)}. Open in photo viewer"${i ? ' tabindex="-1" aria-hidden="true"' : ''}><span class="g-ph"></span></button>`;
+      }).join('') + '<span class="ss-prog" data-ss-prog aria-hidden="true"></span>';
     }
   }
 
