@@ -775,49 +775,145 @@
     apply();
   })();
 
-  /* ================= 11 Life in the lab: category filter + photo viewer =================
-     The tiles are built from data/gallery.js by js/content.js. */
+  /* ================= 11 Life in the lab: slideshow + photo viewer =================
+     The slides are built by js/content.js. A new photo slides in every
+     QSL.gallery.seconds (5 by default, data/gallery.js). It waits while the
+     visitor points at the photo, uses the keyboard in it, opens the viewer,
+     or has paused it, and while the section is off screen. Each photo is
+     loaded only shortly before it is shown. */
   (function gallery() {
     const sec = $('[data-gallery]');
     if (!sec) return;
+    const box = $('[data-slideshow]', sec), frame = $('[data-ss-frame]', sec);
+    const slides = $$('[data-ss-slide]', sec);
+    if (!box || !slides.length) return;
     const dlg = $('.lightbox', sec);
-    const media = $('.lb-media', dlg), cap = $('#lb-title', dlg), cnt = $('[data-lb-count]', dlg);
-    const allTiles = () => $$('.g-tile[data-photo-tile]', sec);
-    const visible = () => allTiles().filter(t => !t.closest('li').hidden);
-    // category chips
-    const chips = $$('[data-gal-filter]', sec);
-    chips.forEach(ch => ch.addEventListener('click', () => {
-      const cat = ch.dataset.galFilter;
-      chips.forEach(c => c.setAttribute('aria-pressed', String(c === ch)));
-      $$('.gallery > li', sec).forEach(li => { li.hidden = cat !== 'all' && li.dataset.cat !== cat; });
-    }));
-    let list = [], idx = 0;
-    function render(i) {
-      idx = (i + list.length) % list.length;
-      const t = list[idx], img = $('img', t);
-      media.className = 'lb-media ' + ([...t.classList].find(c => c.startsWith('gc-')) || '');
-      media.innerHTML = '';
-      if (img) { const im = new Image(); im.src = img.src; im.alt = img.alt; media.appendChild(im); }
-      const extra = [t.dataset.caption, t.dataset.date].filter(Boolean).map(esc).join(' · ');
-      cap.innerHTML = `${esc(t.dataset.catName || '')}<span>${extra || (img ? esc(img.alt) : '')}</span>`;
-      cnt.innerHTML = `<b>${pad2(idx + 1)}</b> / ${pad2(list.length)}`;
+    const capEl = $('[data-ss-cap]', box), countEl = $('[data-ss-count]', box), dotsBox = $('[data-ss-dots]', box);
+    const playBtn = $('[data-ss-play]', box), prog = $('[data-ss-prog]', box);
+    const G = (window.QSL && window.QSL.gallery) || {};
+    const secs = Math.min(60, Math.max(2, Number(G.seconds) || 5));
+    const n = slides.length;
+    box.style.setProperty('--ss-t', secs + 's');
+    let cur = 0, timer = 0, userPaused = false, onScreen = !('IntersectionObserver' in window);
+    const hold = new Set();
+
+    function load(i) {
+      const s = slides[(i + n) % n];
+      if (s.dataset.loaded) return;
+      s.dataset.loaded = '1';
+      const bg = new Image(), im = new Image();
+      bg.className = 'ss-bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true');
+      im.className = 'ss-img'; im.alt = s.dataset.alt || '';
+      bg.decoding = im.decoding = 'async';
+      im.addEventListener('load', () => s.classList.add('is-ready'));
+      im.addEventListener('error', () => { s.classList.add('is-broken'); bg.remove(); im.remove(); });
+      bg.src = im.src = s.dataset.src;
+      s.append(bg, im);
     }
-    sec.addEventListener('click', e => {
-      const t = e.target.closest('.g-tile[data-photo-tile]');
-      if (!t || typeof dlg.showModal !== 'function') return;
-      list = visible().filter(x => $('img', x));
-      const i = list.indexOf(t);
-      if (i < 0) return;
-      render(i); dlg.showModal();
-    });
-    $('[data-lb-prev]', dlg).addEventListener('click', () => render(idx - 1));
-    $('[data-lb-next]', dlg).addEventListener('click', () => render(idx + 1));
-    $('[data-lb-close]', dlg).addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') render(idx - 1);
-      if (e.key === 'ArrowRight') render(idx + 1);
-    });
+    const running = () => n > 1 && !userPaused && !hold.size && onScreen && !document.hidden;
+    function restart() {
+      clearTimeout(timer);
+      if (prog) { prog.classList.remove('run'); void prog.offsetWidth; }
+      const go = running();
+      if (go) { timer = setTimeout(() => show(cur + 1, 1), secs * 1000); if (prog) prog.classList.add('run'); }
+      box.classList.toggle('is-paused', !go);
+    }
+    const setHold = (key, on) => { if (on) hold.add(key); else hold.delete(key); restart(); };
+
+    function show(i, dir) {
+      i = (i + n) % n;
+      const old = slides[cur], nu = slides[i];
+      if (nu !== old) {
+        // place the new photo at the side it comes from, then let it slide in
+        nu.classList.add('ss-notrans');
+        nu.classList.remove('is-left', 'is-right');
+        nu.classList.add(dir < 0 ? 'is-left' : 'is-right');
+        void nu.offsetWidth;
+        nu.classList.remove('ss-notrans', 'is-left', 'is-right');
+        nu.classList.add('is-on');
+        old.classList.remove('is-on');
+        old.classList.add(dir < 0 ? 'is-right' : 'is-left');
+        const hadFocus = document.activeElement === old;
+        old.setAttribute('aria-hidden', 'true'); old.tabIndex = -1;
+        nu.removeAttribute('aria-hidden'); nu.tabIndex = 0;
+        if (hadFocus) nu.focus({ preventScroll: true });
+      }
+      cur = i;
+      load(i); load(i + 1);
+      const t = [nu.dataset.caption, nu.dataset.date].filter(Boolean).map(esc);
+      capEl.innerHTML = t.length ? `${t[0]}${t[1] ? `<span>${t[1]}</span>` : ''}` : '';
+      if (countEl) countEl.innerHTML = `<b>${pad2(i + 1)}</b> / ${pad2(n)}`;
+      $$('button', dotsBox).forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+      restart();
+    }
+
+    if (n > 1) {
+      $('[data-ss-controls]', box).hidden = false;
+      if (n <= 20) {
+        dotsBox.innerHTML = slides.map((s, k) => `<button type="button" aria-label="Show photo ${k + 1}" aria-current="${k === 0}"></button>`).join('');
+        dotsBox.hidden = false;
+        dotsBox.addEventListener('click', e => { const d = e.target.closest('button'); if (d) { const k = $$('button', dotsBox).indexOf(d); show(k, k < cur ? -1 : 1); } });
+      }
+      $('[data-ss-prev]', box).addEventListener('click', () => show(cur - 1, -1));
+      $('[data-ss-next]', box).addEventListener('click', () => show(cur + 1, 1));
+      playBtn.addEventListener('click', () => {
+        userPaused = !userPaused;
+        playBtn.setAttribute('aria-label', userPaused ? 'Play the slideshow' : 'Pause the slideshow');
+        $('use', playBtn).setAttribute('href', userPaused ? '#i-play' : '#i-pause');
+        restart();
+      });
+      // wait while a mouse is over the photo, or the keyboard is used inside the slideshow
+      frame.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setHold('hover', true); });
+      frame.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setHold('hover', false); });
+      box.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) setHold('focus', true); });
+      box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) setHold('focus', false); });
+      box.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, -1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, 1); }
+      });
+      // swipe on phones
+      let x0 = null;
+      frame.addEventListener('pointerdown', e => { x0 = e.clientX; });
+      frame.addEventListener('pointerup', e => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) { frame.dataset.swiped = '1'; show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
+      });
+      if (!onScreen) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; restart(); }, { threshold: 0.25 }).observe(frame);
+      document.addEventListener('visibilitychange', restart);
+    }
+
+    // photo viewer: opens on the photo shown, and the slideshow follows the last photo viewed
+    if (dlg && typeof dlg.showModal === 'function') {
+      const media = $('.lb-media', dlg), cap = $('#lb-title', dlg), cnt = $('[data-lb-count]', dlg);
+      let idx = 0;
+      const render = i => {
+        idx = (i + n) % n;
+        const s = slides[idx];
+        media.innerHTML = '';
+        const im = new Image(); im.src = s.dataset.src; im.alt = s.dataset.alt || ''; media.appendChild(im);
+        cap.innerHTML = `${esc(s.dataset.caption || 'Life in the lab')}<span>${esc(s.dataset.date || (s.dataset.caption ? '' : s.dataset.alt || ''))}</span>`;
+        cnt.innerHTML = `<b>${pad2(idx + 1)}</b> / ${pad2(n)}`;
+      };
+      frame.addEventListener('click', e => {
+        const s = e.target.closest('[data-ss-slide]');
+        if (!s) return;
+        if (frame.dataset.swiped) { delete frame.dataset.swiped; return; }
+        render(cur); setHold('viewer', true); dlg.showModal();
+      });
+      const one = n < 2;
+      $('[data-lb-prev]', dlg).hidden = one; $('[data-lb-next]', dlg).hidden = one;
+      $('[data-lb-prev]', dlg).addEventListener('click', () => render(idx - 1));
+      $('[data-lb-next]', dlg).addEventListener('click', () => render(idx + 1));
+      $('[data-lb-close]', dlg).addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') render(idx - 1);
+        if (e.key === 'ArrowRight') render(idx + 1);
+      });
+      dlg.addEventListener('close', () => { if (idx !== cur) show(idx, idx > cur ? 1 : -1); setHold('viewer', false); });
+    }
+    show(0, 1);
   })();
 
   /* ================= 12 Opportunities: routes move sideways while pinned ================= */
